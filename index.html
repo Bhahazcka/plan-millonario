@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto Crecimiento Acelerado HGW</title>
+<style>
+:root{--g:#0e7b3a;--d:#0a3d20;--gold:#d4a91f;--l:#eaf6ee;--ink:#1d2b24;--mut:#6b7a72;--bg:#f7fbf8;--card:#fff;--line:#cfe3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13261a;--ink:#e8f3ec;--l:#1a3324;--line:#26402f;--mut:#9db5a5}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--d);color:#fff;text-align:center;padding:26px 16px 18px}
+header small{color:var(--gold);font-weight:700;letter-spacing:2px}
+h1{margin:6px 0;font-size:clamp(1.5rem,5vw,2.4rem)}header p{margin:0;color:#cfe8d8}
+.bar{position:sticky;top:0;z-index:20;background:var(--d);color:#fff;padding:8px 12px;border-bottom:3px solid var(--g)}
+.bar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:1000px;margin:auto}
+.here{font-size:.85rem;color:#ffe9a6;width:100%;text-align:center}
+button,select{font:inherit;border:0;border-radius:10px;padding:9px 13px;cursor:pointer}
+.btn{background:var(--g);color:#fff;font-weight:700}.btn.alt{background:#1d5a37}.btn.gold{background:var(--gold);color:#222}
+.chip{background:var(--l);color:var(--ink);border:1px solid var(--line)}.chip.on{background:var(--g);color:#fff}
+.bar select{background:#1d5a37;color:#fff;max-width:170px}
+main{max-width:1000px;margin:auto;padding:14px}
+section{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;transition:.3s}
+section.hl{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,169,31,.35)}
+h2{margin:0 0 8px;color:var(--g)}.say{float:right;background:var(--l);color:var(--ink);border:1px solid var(--line);padding:6px 10px;font-size:.85rem}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px;-webkit-overflow-scrolling:touch}
+.car>div{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--l);border:1px solid var(--line);border-radius:14px;padding:14px}
+.car h3{margin:0 0 6px;color:var(--g)}.nav{display:flex;gap:8px;justify-content:flex-end;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{background:var(--g);color:#fff;padding:7px;text-align:left}td{padding:7px;border-bottom:1px solid var(--line)}
+.sc{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:.9rem}label span{float:right;color:var(--g)}
+input[type=range]{width:100%;accent-color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi div{background:var(--d);color:#fff;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:1.35rem;color:var(--gold)}
+.pb{background:var(--l);border-radius:8px;height:16px;min-width:90px;overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold))}
+.warn{background:#fff4d6;color:#4a3a00;border-radius:12px;padding:12px}
+.rk{display:inline-block;padding:2px 9px;border-radius:20px;color:#fff;font-weight:700;font-size:.8rem}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+<header><small>HGW BOLIVIA</small><h1>Proyecto Crecimiento Acelerado</h1><p>Simula tu ruta a Diamante en distintos escenarios</p></header>
+<div class="bar"><div class="row">
+<span class="here" id="here">Estás en: Inicio</span>
+<button class="btn gold" id="play">▶ Guía con voz</button><button class="btn alt" id="prev">⏮</button><button class="btn alt" id="pause">⏸</button><button class="btn alt" id="next">⏭</button><button class="btn alt" id="stop">⏹</button>
+<select id="rate" aria-label="Velocidad"><option value="0.85">Lenta</option><option value="0.95" selected>Normal</option><option value="1.1">Rápida</option></select>
+<select id="vsel" aria-label="Voz"></select>
+</div></div>
+<main>
+<section id="s-plan" data-n="Plan de compensación"><button class="say" data-i="1">🔊 Explicar</button><h2>1. El plan en 6 bonos</h2>
+<div class="car" id="car1"></div><div class="nav"><button class="chip" onclick="sc('car1',-1)">◀</button><button class="chip" onclick="sc('car1',1)">▶</button></div></section>
+
+<section id="s-prod" data-n="Membresías y productos"><button class="say" data-i="2">🔊 Explicar</button><h2>2. Membresías y productos</h2>
+<div class="sc"><table><tr><th>Membresía</th><th>BV</th><th>Equipo %</th><th>Tope BV/día</th><th>Inversión (Bs)</th><th>Compra sugerida</th></tr>
+<tr><td>Prejunior</td><td>50</td><td>5%</td><td>50</td><td>924</td><td>5 Pro Shaping Tea + 1 Energy Drink</td></tr>
+<tr><td>Junior</td><td>100</td><td>7%</td><td>120</td><td>1,764</td><td>10 Pro Shaping Tea + 1 Energy Drink</td></tr>
+<tr><td>Senior</td><td>300</td><td>8%</td><td>360</td><td>5,260</td><td>20 Blueberry Soy Protein</td></tr>
+<tr><td>Master</td><td>600</td><td>10%</td><td>720</td><td>10,500</td><td>60 Pro Shaping Tea + 5 Energy Drink</td></tr></table></div>
+<p style="color:var(--mut);font-size:.85rem">Precios Distribuidor, Lista Octubre 2026. Pro Shaping Tea: Bs 168, 9.6 BV, ganancia al público Bs 74 por caja.</p></section>
+
+<section id="s-esc" data-n="Escenarios"><button class="say" data-i="3">🔊 Explicar</button><h2>3. Elige o arma tu escenario</h2>
+<div class="chips" id="presets"></div>
+<div class="grid">
+<label>Directos por persona<span id="o-w"></span><input type="range" id="w" min="1" max="6"></label>
+<label>BV de entrada de cada afiliado<span id="o-e"></span><input type="range" id="e" min="50" max="600" step="50"></label>
+<label>Cumplimiento de ese BV<span id="o-c"></span><input type="range" id="c" min="0" max="100" step="5"></label>
+<label>Cajas vendidas al público por mes<span id="o-v"></span><input type="range" id="v" min="0" max="60"></label>
+<label>Meses a simular<span id="o-m"></span><input type="range" id="m" min="3" max="8"></label>
+<label>Desarrollo se lee como<select id="dm" style="width:100%"><option value="fijo">BV fijos (tabla)</option><option value="pct">% de la primera compra</option></select></label>
+</div></section>
+
+<section id="s-res" data-n="Resultados"><button class="say" data-i="4">🔊 Explicar</button><h2>4. Tus resultados</h2>
+<div class="kpi" id="kpi"></div>
+<div class="car" id="car2"></div><div class="nav"><button class="chip" onclick="sc('car2',-1)">◀</button><button class="chip" onclick="sc('car2',1)">▶</button></div>
+<div class="sc"><table id="tb"></table></div></section>
+
+<section id="s-av" data-n="Aviso importante"><button class="say" data-i="5">🔊 Explicar</button><h2>5. Léelo antes de presentarlo</h2>
+<div class="warn"><b>Es un escenario ilustrativo, no una promesa de ingresos.</b> Equipo y élite son estimados porque el catálogo no define cómo se mide la línea más baja. Supuestos: 1 BV = US$ 1 = Bs 10, rangos de honor a Bs 10 por dólar, y cada afiliado entra con la compra indicada. Confirma estas lecturas con el manual de pago de la empresa.</div></section>
+</main>
+<footer>Basado en el Catálogo HGW Enero 2026 y la Lista de Precios Octubre 2026 · Escenario ilustrativo</footer>
+
+<script>
+const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toLocaleString('es-MX');
+const LV=[{n:'Prejunior',bv:50,p:5,cap:50,d:.2},{n:'Junior',bv:100,p:7,cap:120,d:.5},{n:'Senior',bv:300,p:8,cap:360,d:1.5},{n:'Master',bv:600,p:10,cap:720,d:3}];
+const RK=[['Diamante',5000,'#1c9bd6'],['Platino',3000,'#5f7a8c'],['Oro',1500,'#d4a91f'],['Plata',500,'#a9b2b8']];
+const rank=c=>{for(const r of RK)if(c>=r[1])return r;return['Sin rango',0,'#9db5a5']};
+const lvl=b=>{let l=null;LV.forEach(x=>{if(b>=x.bv)l=x});return l};
+const BONOS=[['Venta al público','Ganas el 30% entre el precio Distribuidor y el precio público. Se vende con tu link de tienda virtual. Pro Shaping Tea: Bs 74 por caja.'],
+['Inicio rápido','El 20% de los BV de la primera compra de cada afiliado, hasta 600 BV. Mitad para el patrocinador y mitad para el patrocinado, en tus 2 primeras generaciones.'],
+['Desarrollo','Pagas hasta 10 niveles. Entre dos Master son 3.0 BV por persona, y con ganancia mutua te quedan 1.5 BV.'],
+['Equipo','Pagan 5%, 7%, 8% o 10% según membresía, sobre la línea más baja. Tope diario de 50, 120, 360 o 720 BV. Se paga semanal.'],
+['Élite','El 4% de lo que gana tu equipo: 3 generaciones si eres Senior y 6 si eres Master.'],
+['Recompra','El 5% de las compras hasta 10 niveles, y un 5% de tus bonos queda como crédito en la tienda virtual. Mínimo 10 BV al mes.']];
+$('#car1').innerHTML=BONOS.map((b,i)=>`<div><h3>${i+1}. ${b[0]}</h3>${b[1]}</div>`).join('');
+function sc(id,d){const e=$('#'+id);e.scrollBy({left:d*260,behavior:'smooth'})}
+const S={w:4,e:600,c:100,v:20,m:4,dm:'fijo'};
+const PRE=[['Ideal: 4 directos',{w:4,e:600,c:100,v:20,m:4}],['Con 3 directos',{w:3,e:600,c:100,v:20,m:6}],['Con 2 directos',{w:2,e:600,c:100,v:20,m:8}],['Compran la mitad del BV',{w:4,e:600,c:50,v:20,m:6}],['Entran como Senior',{w:3,e:300,c:100,v:20,m:6}],['Entran como Junior',{w:3,e:100,c:100,v:20,m:6}],['Sin ventas al público',{w:4,e:600,c:100,v:0,m:4}],['No llegan al mínimo de BV',{w:4,e:600,c:5,v:20,m:6}]];
+$('#presets').innerHTML=PRE.map((p,i)=>`<button class="chip" data-p="${i}">${p[0]}</button>`).join('');
+function sim(){const b=S.e*S.c/100,L=lvl(b),W=S.w,rows=[];let cum=0,cp=0;
+const f=k=>L&&k>=1?L.p/200*Math.min(b*W**(k-1),L.cap*30):0;
+for(let m=1;m<=S.m;m++){const ret=S.v*7.4,ini=m<=2&&b>0?W**m*Math.min(b,600)*.1:0;
+const dev=L?W**m*(S.dm=='fijo'?L.d/2:b*L.d/200):0,eq=f(m);let el=0;
+if(L&&b>=600)for(let g=1;g<=6;g++)if(m-g+1>=1)el+=.04*W**g*f(m-g+1);
+const piso=ret+ini+dev,tot=piso+eq+el;cum+=tot;cp+=piso;
+rows.push({m,net:[...Array(m)].reduce((a,_,i)=>a+W**(i+1),0),ret,ini,dev,eq,el,tot,cum,cp,rk:rank(cum)})}
+return{b,L,rows}}
+function render(){const{b,L,rows}=sim(),last=rows[rows.length-1],dm=rows.find(r=>r.cum>=5000);
+['w','e','c','v','m'].forEach(k=>{$('#'+k).value=S[k];$('#o-'+k).textContent=k=='c'?S[k]+'% ('+fmt(b)+' BV)':k=='e'?S[k]+' BV':S[k]});$('#dm').value=S.dm;
+document.querySelectorAll('#presets .chip').forEach((c,i)=>c.classList.toggle('on',PRE[i][1].w==S.w&&PRE[i][1].e==S.e&&PRE[i][1].c==S.c&&PRE[i][1].v==S.v&&PRE[i][1].m==S.m));
+$('#kpi').innerHTML=`<div>Acumulado<b>US$ ${fmt(last.cum)}</b></div><div>Rango<b>${last.rk[0]}</b></div><div>Diamante<b>${dm?'Mes '+dm.m:'No llega'}</b></div><div>Red total<b>${fmt(last.net)}</b></div><div>Inversión por afiliado<b>Bs ${fmt(b*17.5)}</b></div>`;
+$('#car2').innerHTML=rows.map(r=>`<div><h3>Mes ${r.m}</h3>Ganancia: <b>US$ ${fmt(r.tot)}</b><br>Acumulado: <b>US$ ${fmt(r.cum)}</b><br>Nuevos: ${fmt(Math.pow(S.w,r.m))}<br><span class="rk" style="background:${r.rk[2]}">${r.rk[0]}</span></div>`).join('');
+$('#tb').innerHTML='<tr><th>Mes</th><th>Público</th><th>Inicio</th><th>Desarrollo</th><th>Equipo</th><th>Élite</th><th>Total</th><th>Hacia Diamante</th></tr>'+rows.map(r=>`<tr><td>${r.m}</td><td>${fmt(r.ret)}</td><td>${fmt(r.ini)}</td><td>${fmt(r.dev)}</td><td>${fmt(r.eq)}</td><td>${fmt(r.el)}</td><td><b>${fmt(r.tot)}</b></td><td><div class="pb"><i style="width:${Math.min(100,r.cum/50)}%"></i></div>${Math.min(100,Math.round(r.cum/50))}%</td></tr>`).join('');
+return{b,L,last,dm}}
+document.querySelectorAll('input[type=range]').forEach(i=>i.oninput=()=>{S[i.id]=+i.value;render()});
+$('#dm').onchange=e=>{S.dm=e.target.value;render()};
+$('#presets').onclick=e=>{const p=e.target.dataset.p;if(p!=null){Object.assign(S,PRE[p][1]);render();speak('Escenario: '+PRE[p][0]+'. '+resumen())}};
+function resumen(){const{b,L,last,dm}=render();return(L?'Cada afiliado compra '+fmt(b)+' BV y entra como '+L.n+'. ':'Con '+fmt(b)+' BV nadie alcanza ni la membresía mínima de 50 BV, así que solo cuentan tus ventas al público. ')+'En '+S.m+' meses acumulas '+fmt(last.cum)+' dólares y llegas a '+last.rk[0]+'. '+(dm?'Calificas a Diamante en el mes '+dm.m+'.':'En este escenario no llegas a Diamante dentro de ese tiempo.')}
+const STEPS=[['#s-plan','Plan de compensación','Hola, te acompaño en este recorrido. Aquí está el plan de compensación de HGW, explicado en seis bonos. Puedes deslizar las tarjetas. Los que más pesan en tu crecimiento son inicio rápido, equipo y élite.'],
+['#s-prod','Membresías y productos','Esta tabla muestra las cuatro membresías. Prejunior, Junior, Senior y Master, con sus BV y lo que debes invertir. Master es la que más conviene: cuesta diez mil quinientos bolivianos y paga el diez por ciento en equipo.'],
+['#s-esc','Escenarios','Aquí armas tu escenario. Usa los botones rápidos, o mueve los controles para cambiar cuántos directos trae cada persona, cuántos BV compra cada uno, y cuántas cajas vendes al mes. Así puedes probar qué pasa si traen menos gente, o si no llegan a los BV.'],
+['#s-res','Resultados',()=>'Estos son tus resultados. '+resumen()],
+['#s-av','Aviso importante','Un aviso importante. Esto es un escenario ilustrativo, no una promesa de ingresos. Equipo y élite son estimados, y conviene confirmar con la empresa cómo se calculan. Cuando lo presentes, muestra siempre también los escenarios con menos afiliados.']];
+let st=-1,V=null,spk=0;
+function loadV(){const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));const sc=v=>(/natural|online/i.test(v.name)?30:0)+(/es[-_](MX|US|419)/i.test(v.lang)?20:/es[-_]/i.test(v.lang)?5:0)+(/dalia|sabina|paulina|salome|elena|google|female|mujer|valentina|camila|marisol|paloma|monica|lupe/i.test(v.name)?15:0)-(/jorge|pablo|raul|diego|juan|carlos|alvaro|male|hombre|jose/i.test(v.name)?40:0);
+vs.sort((a,b)=>sc(b)-sc(a));$('#vsel').innerHTML=vs.map(v=>`<option>${v.name}</option>`).join('')||'<option>Voz por defecto</option>';V=vs;}
+speechSynthesis.onvoiceschanged=loadV;loadV();
+function speak(t,done){speechSynthesis.cancel();const my=++spk,ch=t.match(/[^.!?]+[.!?]*/g)||[t];let i=0;
+(function nx(){if(my!=spk)return;if(i>=ch.length){done&&done();return}const u=new SpeechSynthesisUtterance(ch[i++]);const v=V&&V.find(x=>x.name==$('#vsel').value);if(v){u.voice=v;u.lang=v.lang}else u.lang='es-MX';u.rate=+$('#rate').value;u.pitch=1.05;u.onend=nx;u.onerror=nx;speechSynthesis.speak(u)})()}
+function go(i){if(i<0||i>=STEPS.length){stopAll();return}st=i;const s=STEPS[i];document.querySelectorAll('section').forEach(x=>x.classList.remove('hl'));const el=$(s[0]);el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'start'});$('#here').textContent='Estás en: '+s[1]+' ('+(i+1)+' de '+STEPS.length+')';speak(typeof s[2]=='function'?s[2]():s[2],()=>go(st+1))}
+function stopAll(){spk++;speechSynthesis.cancel();st=-1;document.querySelectorAll('section').forEach(x=>x.classList.remove('hl'));$('#here').textContent='Estás en: Inicio'}
+$('#play').onclick=()=>go(0);$('#next').onclick=()=>go((st<0?0:st)+1);$('#prev').onclick=()=>go(Math.max(0,st-1));$('#stop').onclick=stopAll;
+$('#pause').onclick=()=>{if(speechSynthesis.paused){speechSynthesis.resume();$('#pause').textContent='⏸'}else{speechSynthesis.pause();$('#pause').textContent='▶'}};
+document.querySelectorAll('.say').forEach(b=>b.onclick=()=>{const i=+b.dataset.i-1;st=i;const s=STEPS[i];document.querySelectorAll('section').forEach(x=>x.classList.remove('hl'));$(s[0]).classList.add('hl');$('#here').textContent='Estás en: '+s[1];speak(typeof s[2]=='function'?s[2]():s[2])});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&st<0)$('#here').textContent='Estás en: '+e.target.dataset.n}),{rootMargin:'-40% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+render();
+</script>
+</body>
+</html>
